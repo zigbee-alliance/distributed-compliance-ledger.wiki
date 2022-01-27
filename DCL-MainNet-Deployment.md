@@ -54,8 +54,8 @@ https://kb.certus.one/peers.html#private-nodes
 * Option 2: IPSec/VPN
   * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
   * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
-* Option3: Outbound-only nodes (does not accept any incoming connections)
-  * https://kb.certus.one/peers.html#running-outbound-only-nodes
+  * May handle IP changes better
+  * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption 
 
 ### Options for Nodes Discovery
 
@@ -100,8 +100,6 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
     * https://kb.certus.one/peers.html#running-outbound-only-nodes
     * https://www.cloudflare.com/products/cloudflare-spectrum/
     * https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-rules-engines.html
-* [SHOULD] Outbound-only nodes (does not accept any incoming connections, outbound to trusted peers only)
-    * https://kb.certus.one/peers.html#running-outbound-only-nodes
 * Cosmos/Tendermint architecture allows to prevent some ways of DDoS by 
     * Only valid txns are broadcasted to other nodes
     * Read requests are not broadcasted to other nodes
