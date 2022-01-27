@@ -30,13 +30,13 @@ All options assume that the validator node is not public and accepts incoming co
 * Can potentially auto-scale Sentry nodes (create new Sentries when attack is detected)
     * though it's not that simple, see https://kb.certus.one/peers.html#sentry-auto-scaling
 
-**Why use separate KMS:**
+**Why use separate KMS for Validator Keys:**
 
 * Security best practice: do not keep secrets at Validator machine, so that if Validator is compromised, secrets are not accessed
 * In particular, helps to prevent double-signing by Validators (see https://kb.certus.one/hsm.html#double-signing)
 * Please note though, that double signing is not that critical for DCL comparing to permissionless proof-of-stake networks (Cosmos). In DCL nodes don't have any tokens and don't manage public reputation and clients. So, if a node tries to double sign, it will be just slashed (removed from the network). Later on Node Admins and Trustees can investigate what was the reason.
 
-**Why use HSM for KMS:**
+**Why use HSM for Validator Keys:**
 * The most secure key management
 * Not that critical for DCL comparing to permissionless proof-of-stake networks (Cosmos), see the previous Item.
 
@@ -64,6 +64,8 @@ https://kb.certus.one/peers.html#private-nodes
   * All nodes have to trust and rely on that seed node
 * Every Validator starts up its own Seed Node
 
+### Options for Account Keys
+See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-for-the-keyring
 
 ## Details
 
@@ -106,15 +108,17 @@ https://kb.certus.one/peers.html#private-nodes
     * Possible to not allow random ONs to be connected to your ON
 
 ### 2. Private Keys and secrets security
-
-* [SHOULD] Do not hold private keys at the Validator Machine
+* [MUST] Proper keyring backend for user account keys
+  * https://docs.cosmos.network/master/run-node/keyring.html#available-backends-for-the-keyring
+* [SHOULD] Do not hold Validator private keys at the Validator Machine
   * https://github.com/iqlusioninc/tmkms
   * https://docs.tendermint.com/master/nodes/remote-signer.html
-* [SHOULD] HSM
+* [SHOULD] HSM for Validator Keys
   * YubiHSM2 for example
   * It's possible to use software one, but not recommended for production
   * AWS CloudHSM is not an option as it doesn't support ed25519 (which is default for Cosmos apps)
 * [SHOULD] HashiCorp Vault for secrets
+
 
 ### 3. Trusted relationship
 
