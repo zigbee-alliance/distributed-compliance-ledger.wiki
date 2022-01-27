@@ -76,7 +76,7 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
 3. Trusted relationship (can trust query results, no MITM)
 4. Health and monitoring
 5. Stability and performance
-6. High Availability
+6. High Availability and scalability
 
 ### 1. DDoS Protection
 
@@ -140,7 +140,7 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
 * [SHOULD] State-Sync for new Nodes
 * [SHOULD] Seed Nodes for peer discovery??
 
-### 6. High Availability
+### 6. High Availability and scalability
 
 * [SHOULD] Multiple Observers (Sentries)
 * [SHOULD] Load Balancers for Observers (Public Sentries)
@@ -150,4 +150,4 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
 
 * https://docs.tendermint.com/master/nodes/
 * https://docs.google.com/document/d/e/2PACX-1vQXb1kd0zqYT8K4B4XYb-lrlfRIuPDXsgiTjj94gDOjw3ezEUAtjvxR8yfbKJypmioKeGRrhkLCtZog/pub
-    https://kb.certus.one/
+* https://kb.certus.one/
