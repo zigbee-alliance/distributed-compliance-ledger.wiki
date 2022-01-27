@@ -104,6 +104,7 @@ https://kb.certus.one/peers.html#private-nodes
 
 * [SHOULD] Do not hold private keys at the Validator Machine
   * https://github.com/iqlusioninc/tmkms
+  * https://docs.tendermint.com/master/nodes/remote-signer.html
 * [SHOULD] HSM
   * YubiHSM2 for example
   * It's possible to use software one, but not recommended for production
