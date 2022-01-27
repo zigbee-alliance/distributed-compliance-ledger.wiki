@@ -33,10 +33,12 @@ All options assume that the validator node is not public and accepts incoming co
 **Why use separate KMS:**
 
 * Security best practice: do not keep secrets at Validator machine, so that if Validator is compromised, secrets are not accessed
+* In particular, helps to prevent double-signing by Validators (see https://kb.certus.one/hsm.html#double-signing)
+* Please note though, that double signing is not that critical for DCL comparing to permissionless proof-of-stake networks (Cosmos). In DCL nodes don't have any tokens and don't manage public reputation and clients. So, if a node tries to double sign, it will be just slashed (removed from the network). Later on Node Admins and Trustees can investigate what was the reason.
 
 **Why use HSM for KMS:**
-
 * The most secure key management
+* Not that critical for DCL comparing to permissionless proof-of-stake networks (Cosmos), see the previous Item.
 
 ### Options for the network protection
 
