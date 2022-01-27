@@ -1,5 +1,7 @@
 ## Summary
 
+**This is WIP**
+
 DCL is in a better position regarding DDoS protection comparing to public Cosmos networks.
 
 DCL is a permissioned network consisting of quite a limited set of trusted or semi-trusted nodes (validators and observers), and we don't require to make all the nodes public to anyone in the world (a company may make its nodes accessible to that company applications only).
