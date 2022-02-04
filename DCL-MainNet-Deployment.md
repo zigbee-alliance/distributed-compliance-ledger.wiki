@@ -71,7 +71,9 @@ https://kb.certus.one/peers.html#private-nodes
 * Every Validator starts up its own Seed Node
 
 ### Options for Account Keys
-See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-for-the-keyring
+- See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-for-the-keyring
+- Ledger Nano is supported (though not tested):
+  - https://hub.cosmos.network/main/resources/ledger.html#gaia-cli-ledger-nano: replace `gaia` by `dcl` there.
 
 ## Details
 
