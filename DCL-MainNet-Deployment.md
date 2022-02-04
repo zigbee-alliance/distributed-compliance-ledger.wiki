@@ -155,3 +155,6 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
 * https://docs.tendermint.com/master/nodes/
 * https://docs.google.com/document/d/e/2PACX-1vQXb1kd0zqYT8K4B4XYb-lrlfRIuPDXsgiTjj94gDOjw3ezEUAtjvxR8yfbKJypmioKeGRrhkLCtZog/pub
 * https://kb.certus.one/
+* https://medium.com/@kidinamoto/tech-choices-for-cosmos-validators-27c7242061ea
+* https://medium.com/@kidinamoto/key-management-choices-for-cosmos-validators-29b910af23c0
+* https://medium.com/@kidinamoto/setup-cosmos-validator-relay-network-6b6e63661100
