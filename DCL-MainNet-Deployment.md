@@ -22,6 +22,10 @@ All options assume that the validator node is not public and accepts incoming co
   * Option 1D: with Sentry, private keys and secrets are not at Validator machine (tmkms, HashiCorp Vault)
 * Option 2: Physical machine, HSM, with Sentries
 
+### Recommended Option for DCL 1.0
+
+Option 1B: with Sentry, private keys and secrets at the Validator machine
+
 
 **Why use Sentries:**
 
@@ -86,7 +90,7 @@ See https://docs.cosmos.network/master/run-node/keyring.html#available-backends-
   * https://kb.certus.one/peers.html#private-nodes
   * VPN/IPSec for all validators and observers. See https://docs.tendermint.com/master/spec/p2p/node.html#sentry-node
   * Firewall rules to blacklist/whitelist validators and observers
-* [SHOULD] Validator on a physical machine and Sentry Nodes in the cloud
+* [SHOULD] Sentry Nodes
   * Optional if Validators deployed at the Cloud
   * Must-have for Validators deployed in a Data Center
   * Not must-have for permissioned network (as DCL) unlike permissionless networks (as Cosmos)
