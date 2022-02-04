@@ -24,7 +24,7 @@ All options assume that the validator node is not public and accepts incoming co
 
 ### Recommended Option for DCL 1.0
 
-Option 1B: with Sentry, private keys and secrets at the Validator machine
+Option 1B: Cloud, no HSM, with Sentry, private keys and secrets at the Validator machine
 
 
 **Why use Sentries:**
