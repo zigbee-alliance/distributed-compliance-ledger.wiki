@@ -22,10 +22,9 @@ All options assume that the validator node is not public and accepts incoming co
   * Option 1D: with Sentry, private keys and secrets are not at Validator machine (tmkms, HashiCorp Vault)
 * Option 2: Physical machine, HSM, with Sentries
 
-### Recommended Option for DCL 1.0
+### Recommended Options for DCL 1.0
 
-Option 1B: Cloud, no HSM, with Sentry, private keys and secrets at the Validator machine
-
+Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, with Sentry, private keys and secrets at the Validator machine).
 
 **Why use Sentries:**
 
