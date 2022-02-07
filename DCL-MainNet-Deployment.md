@@ -25,6 +25,7 @@ All options assume that the validator node is not public and accepts incoming co
 ### Recommended Options for DCL 1.0
 
 Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, with Sentry, private keys and secrets at the Validator machine).
+![DCL Deployment](https://user-images.githubusercontent.com/21102430/152774048-95b1427b-3e6a-43c5-b29e-6bf3ce09cf79.png)
 
 **Why use Sentries:**
 
@@ -54,7 +55,7 @@ https://kb.certus.one/peers.html#private-nodes
   * We can expect/assume that all IPs are static
   * We don't need encryption at IP level, as auth encryption will be done on Tendermint P2P level in any case
     * Done in for example link, Sections 6.6 and 6.7
-* Option 2: IPSec/VPN
+* Option 2: IPSec / P2P VPN
   * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
   * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
   * May handle IP changes better
