@@ -59,7 +59,38 @@ https://kb.certus.one/peers.html#private-nodes
   * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
   * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
   * May handle IP changes better
-  * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption 
+  * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption
+* Option 3: IPSec site-to-site VPN (Cloud providers)
+  * pros:
+    * managed VPN gateway resources (highly available)
+    * IPSec - old, trusted technology
+    * IPSec encryption best practices (certificates, their rotation, key exchange IKEv2)
+    * mature service (access control, configuration automation)
+  * cons:
+    * p2p cross-cloud connections will require VPN-to-VPN configuration which is not a straightforward thing even if a documentation is good [e.g. Google to AWS](https://cloud.google.com/architecture/build-ha-vpn-connections-google-cloud-aws)
+      * A single connection routine
+      * Plus multiple VPN connections per a cloud (gateway)
+      * Plus additional firewall rules
+      * Certificates management
+      * Additional costs:
+        * E.g. [AWS pricing](https://aws.amazon.com/vpn/pricing/):
+          * Site-to-Site VPN connection fee (per hour)
+          * Data transfer fee (per Gb)
+          * (optionally) accelerated connection and data transfer fees
+* Option 4: [WireGuard](https://www.wireguard.com/)
+  * pros:
+    * Encryption
+    * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/)
+    * [Faster than IPSec]() (in general)
+    * Real p2p (full mesh)
+    * No firewall (keys are coupled with IPs and this is acting as a firewall)
+    * No additional cost
+  * cons:
+    * Young technology
+      * but [Linus Torvalds](https://lists.openwall.net/netdev/2018/08/02/124) accepted it even with a preference to OpenVPN and IPSec and other known good developers work around the technology (e.g. [tailscale](https://github.com/tailscale/tailscale) project)
+    * known (self-realized) [trade-offs](https://www.wireguard.com/known-limitations/) (but likely no stoppers)
+
+
 
 ### Options for Nodes Discovery
 
