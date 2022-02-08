@@ -50,17 +50,18 @@ Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, wit
 
 https://kb.certus.one/peers.html#private-nodes
 
+
 * Option 1: no IPSec/VPN, just whitelist/blacklist via firewall rules
-  * Seems enough and quite easy to do
-  * We can expect/assume that all IPs are static
-  * We don't need encryption at IP level, as auth encryption will be done on Tendermint P2P level in any case
-    * Done in for example [link](https://docs.google.com/document/d/e/2PACX-1vQXb1kd0zqYT8K4B4XYb-lrlfRIuPDXsgiTjj94gDOjw3ezEUAtjvxR8yfbKJypmioKeGRrhkLCtZog/pub), Sections 6.6 and 6.7
-* Option 2: IPSec / P2P VPN
-  * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
-  * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
-  * May handle IP changes better
-  * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption
-* Option 3: IPSec site-to-site VPN (Cloud providers)
+  * pros:
+    * Seems enough and quite easy to do since
+      * We can expect/assume that all IPs are static
+      * We don't need encryption at IP level, as auth encryption will be done on [Tendermint P2P](https://docs.tendermint.com/master/spec/p2p/peer.html) level in any case
+        * Done in for example [link](https://docs.google.com/document/d/e/2PACX-1vQXb1kd0zqYT8K4B4XYb-lrlfRIuPDXsgiTjj94gDOjw3ezEUAtjvxR8yfbKJypmioKeGRrhkLCtZog/pub), Sections 6.6 and 6.7
+    * no additional cost (cloud providers)
+    * no additional resources (gateways)
+  * cons:
+    * there might be some concerns in Tendermint P2P auth encryption (one may don't trust Tendermint's implementation)
+* Option 2: IPSec site-to-site VPN (Cloud providers)
   * pros:
     * managed VPN gateway resources (highly available)
     * IPSec - old, trusted technology
@@ -68,7 +69,7 @@ https://kb.certus.one/peers.html#private-nodes
     * mature service (access control, configuration automation)
   * cons:
     * p2p cross-cloud connections will require VPN-to-VPN configuration which is not a straightforward thing even if a documentation is good [e.g. Google to AWS](https://cloud.google.com/architecture/build-ha-vpn-connections-google-cloud-aws)
-      * A single connection routine
+      * A single connection routine with additional resources (gateways), even if they are managed for HA
       * Plus multiple VPN connections per a cloud (gateway)
       * Plus additional firewall rules
       * Certificates management
@@ -77,18 +78,31 @@ https://kb.certus.one/peers.html#private-nodes
           * Site-to-Site VPN connection fee (per hour)
           * Data transfer fee (per Gb)
           * (optionally) accelerated connection and data transfer fees
-* Option 4: [WireGuard](https://www.wireguard.com/)
+* Option 3: [WireGuard](https://www.wireguard.com/)
   * pros:
     * Encryption
     * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/)
-    * [Faster than IPSec]() (in general)
+    * fast (e.g. [vs OpenVPN](https://vladtalks.tech/vpn/is-wireguard-faster-than-openvpn), [some IPSec comparison](https://www.netgate.com/blog/wireguard-in-pfsense-2-5-performance))
     * Real p2p (full mesh)
     * No firewall (keys are coupled with IPs and this is acting as a firewall)
     * No additional cost
+    * no a big codebase (~4000 lines) so security audit more real than for other protocols
+      * e.g. [A Cryptographic Analysis of the WireGuard protocol](https://books.google.com/books?id=UKJfDwAAQBAJ&pg=PA3&redir_esc=y#v=onepage&q&f=false) by researchers Benjamin Downling and Kenneth G. Paterson
   * cons:
     * Young technology
       * but [Linus Torvalds](https://lists.openwall.net/netdev/2018/08/02/124) accepted it even with a preference to OpenVPN and IPSec and other known good developers work around the technology (e.g. [tailscale](https://github.com/tailscale/tailscale) project)
     * known (self-realized) [trade-offs](https://www.wireguard.com/known-limitations/) (but likely no stoppers)
+  * [comparison to IPSec and OpenVPN](https://www.ivpn.net/pptp-vs-ipsec-ikev2-vs-openvpn-vs-wireguard/)
+* Option 4: P2P VPN
+  * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
+  * pros:
+    * May handle IP changes better (?)
+    * no additional cost and resources
+  * cons:
+    * one more VPN protocol: had some vulnerabilities in the past, not often releases, likely no deep security audit in the past
+    * requires additional SW that we need to trust (e.g. [tinc](https://www.tinc-vpn.org/))
+    * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
+    * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption
 
 
 
