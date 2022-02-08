@@ -86,7 +86,7 @@ https://kb.certus.one/peers.html#private-nodes
     * Real p2p (full mesh)
     * No firewall (keys are coupled with IPs and this is acting as a firewall)
     * No additional cost
-    * no a big codebase (~4000 lines) so security audit more real than for other protocols
+    * not a big codebase (~4000 lines) so security audit more real than for other protocols
       * e.g. [A Cryptographic Analysis of the WireGuard protocol](https://books.google.com/books?id=UKJfDwAAQBAJ&pg=PA3&redir_esc=y#v=onepage&q&f=false) by researchers Benjamin Downling and Kenneth G. Paterson
   * cons:
     * Young technology
