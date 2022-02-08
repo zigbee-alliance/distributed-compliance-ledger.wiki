@@ -90,7 +90,7 @@ https://kb.certus.one/peers.html#private-nodes
       * e.g. [A Cryptographic Analysis of the WireGuard protocol](https://books.google.com/books?id=UKJfDwAAQBAJ&pg=PA3&redir_esc=y#v=onepage&q&f=false) by researchers Benjamin Downling and Kenneth G. Paterson
   * cons:
     * Young technology
-      * but [Linus Torvalds](https://lists.openwall.net/netdev/2018/08/02/124) accepted it even with a preference to OpenVPN and IPSec and other known good developers work around the technology (e.g. [tailscale](https://github.com/tailscale/tailscale) project)
+      * but [Linus Torvalds](https://lists.openwall.net/netdev/2018/08/02/124) accepted it (with a preference to OpenVPN and IPSec) and other known good developers work around the technology (e.g. [tailscale](https://github.com/orgs/tailscale/people) project)
     * known (self-realized) [trade-offs](https://www.wireguard.com/known-limitations/) (but likely no stoppers)
   * [comparison to IPSec and OpenVPN](https://www.ivpn.net/pptp-vs-ipsec-ikev2-vs-openvpn-vs-wireguard/)
 * Option 4: P2P VPN
