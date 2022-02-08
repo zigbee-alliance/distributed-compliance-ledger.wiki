@@ -54,7 +54,7 @@ https://kb.certus.one/peers.html#private-nodes
   * Seems enough and quite easy to do
   * We can expect/assume that all IPs are static
   * We don't need encryption at IP level, as auth encryption will be done on Tendermint P2P level in any case
-    * Done in for example link, Sections 6.6 and 6.7
+    * Done in for example [link](https://docs.google.com/document/d/e/2PACX-1vQXb1kd0zqYT8K4B4XYb-lrlfRIuPDXsgiTjj94gDOjw3ezEUAtjvxR8yfbKJypmioKeGRrhkLCtZog/pub), Sections 6.6 and 6.7
 * Option 2: IPSec / P2P VPN
   * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
   * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
