@@ -218,7 +218,7 @@ https://kb.certus.one/peers.html#private-nodes
 * [SHOULD] Monitor logs: ELK stack
 
 
-#### 4.1 Monitoring performance
+#### 4.1 Performance (metrics) monitoring
 
 *   what
     *   server metrics:
@@ -255,6 +255,26 @@ https://kb.certus.one/peers.html#private-nodes
 *   **TODO**
     *   explore more metrics to consider
     *   explore and define metrics thresholds
+
+#### 4.2 Logs monitoring
+
+*   what
+    *   application logs
+    *   system logs
+    *   authentication logs
+*   how:
+    *   tools:
+        *   Option 1:
+            *   [ELK](https://github.com/elastic) with [fluentd](https://github.com/fluent/fluentd)
+    *   notes:
+        *   logs are pushed to a high-availability queuing service (to Fluentd and Logstash, via a high-availability queue)
+        *   logs are parsed, tokenized, indexed and stored in Elasticsearch
+        *   alerts may be triggered on specific phrases (e.g. `CONSENSUS FAILURE` or `Disk Full`)
+        *   debugging facilities
+*   **TODO**
+    *   explore and prepare a map: `phrase-event`
+    *   list of events for alerts
+    *   list of events for debugging
 
 ### 5. Stability and performance
 
