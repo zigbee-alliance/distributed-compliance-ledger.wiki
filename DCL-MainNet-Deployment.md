@@ -214,8 +214,47 @@ https://kb.certus.one/peers.html#private-nodes
 
 ### 4. Health and monitoring
 
+* [SHOULD] Monitor performance: prometheus
 * [SHOULD] Monitor logs: ELK stack
-* [SHOULD] Monitor performance: prometheus, Kibana
+
+
+#### 4.1 Monitoring performance
+
+*   what
+    *   server metrics:
+        *   CPU usage
+        *   memory usage
+        *   disk utilization
+        *   network performance
+        *   IO performance
+    *   application metrics:
+        *   metrics endpoints exposed by cosmos-sdk
+            *   blocks:
+                *   good ones / missed / missed rate (%)
+                *   time perspective: all time / 1w / 1d / 1h
+                *   current block height:
+                    *   sentries
+                    *   validators
+            *   validator / KMS performance
+                *   sync latency
+                *   sign latency
+                *   signatures per minute
+            *   number of peers
+    *   ??? RPC endpoints (to provide supplemental data regarding the networks)
+*   how
+    *   tools:
+        *   external monitor (e.g. cloud provided) (mostly for server metrics)
+        *   Option 1:
+            *   [Prometheus](https://github.com/prometheus/prometheus), [Grafana](https://github.com/grafana/grafana) and [Influxdb](https://github.com/influxdata/influxdb)
+    *   notes:
+        *   HA setup should be considered
+        *   monitor (Prometheus) should be monitored itself (e.g. by cloud service)
+        *   alerts for:
+            *   downtime (e.g. more than 1 min)
+            *   ...
+*   **TODO**
+    *   explore more metrics to consider
+    *   explore and define metrics thresholds
 
 ### 5. Stability and performance
 
