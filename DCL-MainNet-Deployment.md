@@ -133,10 +133,38 @@ https://kb.certus.one/peers.html#private-nodes
 
 ### 1. DDoS Protection
 
+#### 1.1 General notes
+
+* there are numerous types of attacks: e.g. on different OSI levels, long-lived, highly distributed (some references: [wiki](https://en.wikipedia.org/wiki/Denial-of-service_attack#Advanced_persistent_DoS), [cloudflare.com](https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/) ) ...
+* cloud providers accomplish well with layer 3 and 4 attacks mitigation and provides a service for other more sophisticated attacks
+  * e.g. AWS:
+    * [AWS Shield](https://aws.amazon.com/shield/): is active by default (at no additional charge) for all users and mitigates layer 3 and 4 attacks
+    * for some fee additional protection (AWS Shield Advanced) is provided to help with more sophisticated attacks including [layer 7 attacks](https://aws.amazon.com/about-aws/whats-new/2021/12/aws-shield-advanced-application-layer-ddos-mitigation/)
+    * a [list of additional techniques](https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html) will help to make that even better 
+  * Google Cloud:
+    * [Google Cloud Armor](https://cloud.google.com/armor) a dedicated service
+* firewall rules is a good way but only a part and not sufficient to mitigate all possible (known) types of attacks
+* the same for embedded CosmosSDK/Tendermint protection logic: it allows to prevent mostly application level attacks only
+  * Only valid txns are broadcasted to other nodes
+  * Read requests are not broadcasted to other nodes
+  * Tendermint/Cosmos TPS is quite high
+  * Need to attack a lot of ONs
+  * Possible to not allow random ONs to be connected to your ON
+* Cosmos SDK targets of attacks:
+  * p2p connections
+  * client connections (client service)
+* Conclusions (mitigation directions):
+  * (in case of cloud) don't ignore cloud provider anti-DDoS services and consider non-free ones as well
+  * separate client and p2p channels (so p2p would continue to work even if all client services are down) and protect with different set of techniques
+  * hide validators from the public as the most important part of the system, so even if all public relays are down (are being restarted to back online) validators are still healthy and doesn't require recovery
+
+#### 1.2 Recommendations
+
 * [MUST] No Public Validator nodes (Validator nodes allow incoming connections from other Validator nodes only)
   * https://kb.certus.one/peers.html#private-nodes
   * VPN/IPSec for all validators and observers. See https://docs.tendermint.com/master/spec/p2p/node.html#sentry-node
   * Firewall rules to blacklist/whitelist validators and observers
+* [MUST] Cloud-specific DDoS protection for Sentry and Validation nodes
 * [SHOULD] Sentry Nodes
   * Optional if Validators deployed at the Cloud
   * Must-have for Validators deployed in a Data Center
@@ -146,17 +174,11 @@ https://kb.certus.one/peers.html#private-nodes
   * Two types of Sentries
     * Private (not publicly available as Validators without Sentries) connected to other Sentries/Validators only
     * Public - Observers
-* [MUST] Cloud-specific DDoS protection for Sentry and Validation nodes
 * [SHOULD] Stateful firewall and Network (TCP) Load Balancers - move DDoS closer to the providers edge 
     * https://kb.certus.one/peers.html#running-outbound-only-nodes
     * https://www.cloudflare.com/products/cloudflare-spectrum/
     * https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-rules-engines.html
-* Cosmos/Tendermint architecture allows to prevent some ways of DDoS by 
-    * Only valid txns are broadcasted to other nodes
-    * Read requests are not broadcasted to other nodes
-    * Tendermint/Cosmos TPS is quite high
-    * Need to attack a lot of ONs
-    * Possible to not allow random ONs to be connected to your ON
+
 
 ### 2. Private Keys and secrets security
 * [MUST] Proper keyring backend for user account keys
