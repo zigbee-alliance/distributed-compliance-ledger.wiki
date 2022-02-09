@@ -46,7 +46,7 @@ Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, wit
 * The most secure key management
 * Not that critical for DCL comparing to permissionless proof-of-stake networks (Cosmos), see the previous Item.
 
-### Options for the network protection
+### Options for the network protection (Trust Link between Private Sentries)
 
 https://kb.certus.one/peers.html#private-nodes
 
@@ -171,12 +171,8 @@ https://kb.certus.one/peers.html#private-nodes
 
 #### 1.2 Recommendations
 
-* [MUST] No Public Validator nodes (Validator nodes allow incoming connections from other Validator nodes only)
-  * https://kb.certus.one/peers.html#private-nodes
-  * VPN/IPSec for all validators and observers. See https://docs.tendermint.com/master/spec/p2p/node.html#sentry-node
-  * Firewall rules to blacklist/whitelist validators and observers
 * [MUST] Cloud-specific DDoS protection for Sentry and Validation nodes
-* [SHOULD] Sentry Nodes
+* [MUST] Sentry Nodes
   * Optional if Validators deployed at the Cloud
   * Must-have for Validators deployed in a Data Center
   * Not must-have for permissioned network (as DCL) unlike permissionless networks (as Cosmos)
@@ -185,6 +181,11 @@ https://kb.certus.one/peers.html#private-nodes
   * Two types of Sentries
     * Private (not publicly available as Validators without Sentries) connected to other Sentries/Validators only
     * Public - Observers
+* [MUST] Network protection (Trust Link between Validators and/or Private Sentries)
+  * No Public Validator nodes and Sentries (Validators/Sentry nodes allow incoming connections from other Validators/Sentries nodes only)
+  * https://kb.certus.one/peers.html#private-nodes
+  * VPN/IPSec/WireGuard between Sentries/Validators. See https://docs.tendermint.com/master/spec/p2p/node.html#sentry-node
+  * Firewall rules to blacklist/whitelist validators and observers
 * [SHOULD] Stateful firewall and Network (TCP) Load Balancers - move DDoS closer to the providers edge 
     * https://kb.certus.one/peers.html#running-outbound-only-nodes
     * https://www.cloudflare.com/products/cloudflare-spectrum/
