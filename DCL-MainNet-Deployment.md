@@ -265,7 +265,10 @@ https://kb.certus.one/peers.html#private-nodes
 *   how:
     *   tools:
         *   Option 1:
-            *   [ELK](https://github.com/elastic) with [fluentd](https://github.com/fluent/fluentd)
+            *   [ELK](https://github.com/elastic)
+        *   Option 2:
+            *   [fluentd](https://github.com/fluent/fluentd) (instead of Logstash) with ELK
+                *   some comparison links: [by logz.io](https://logz.io/blog/fluentd-logstash/), [by openlogic.com](https://www.openlogic.com/blog/fluentd-vs-logstash)
     *   notes:
         *   logs are pushed to a high-availability queuing service (to Fluentd and Logstash, via a high-availability queue)
         *   logs are parsed, tokenized, indexed and stored in Elasticsearch
