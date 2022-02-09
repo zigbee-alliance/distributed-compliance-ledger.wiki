@@ -81,7 +81,16 @@ https://kb.certus.one/peers.html#private-nodes
 * Option 3: [WireGuard](https://www.wireguard.com/)
   * pros:
     * Encryption
-    * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/)
+    * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/), in short:
+      * each peer
+        * installs the package
+        * creates net interface (`ip link add...`) assign an address and with a mask (`ip address add...`)
+        * creates pub/priv pair of keys (`wg genkey` and `wg pubkey`)
+      * peers share the pubkeys along with endpoint and private (local) IPs assigned to the created interfaces
+      * each peer:
+        * for each (other) peer create a record (pubkey, private IP, endpoint IP) in the [configuration file](https://git.zx2c4.com/wireguard-tools/about/src/man/wg.8) and applies using command `wg setconf`
+        * makes the net interface up (`ip link set up`)
+        * configures nodes to send to the private IPs (wireguard will route encrypted packets that to corresponded public endpoints)
     * fast (e.g. [vs OpenVPN](https://vladtalks.tech/vpn/is-wireguard-faster-than-openvpn), [some IPSec comparison](https://www.netgate.com/blog/wireguard-in-pfsense-2-5-performance))
     * Real p2p (full mesh)
     * additional protection:
