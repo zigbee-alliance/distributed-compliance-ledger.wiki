@@ -84,7 +84,9 @@ https://kb.certus.one/peers.html#private-nodes
     * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/)
     * fast (e.g. [vs OpenVPN](https://vladtalks.tech/vpn/is-wireguard-faster-than-openvpn), [some IPSec comparison](https://www.netgate.com/blog/wireguard-in-pfsense-2-5-performance))
     * Real p2p (full mesh)
-    * No firewall (keys are coupled with IPs and this is acting as a firewall)
+    * additional protection:
+      * keys are coupled with IPs and this is acting as a firewall
+      * some other [DDoS mitigation logic](https://www.wireguard.com/protocol/)
     * No additional cost
     * not a big codebase (~4000 lines) so security audit more real than for other protocols
       * e.g. [A Cryptographic Analysis of the WireGuard protocol](https://books.google.com/books?id=UKJfDwAAQBAJ&pg=PA3&redir_esc=y#v=onepage&q&f=false) by researchers Benjamin Downling and Kenneth G. Paterson
