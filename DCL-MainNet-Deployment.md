@@ -255,6 +255,7 @@ https://kb.certus.one/peers.html#private-nodes
 *   **TODO**
     *   explore more metrics to consider
     *   explore and define metrics thresholds
+    *   work on tools options
 
 #### 4.2 Logs monitoring
 
@@ -270,14 +271,15 @@ https://kb.certus.one/peers.html#private-nodes
             *   [fluentd](https://github.com/fluent/fluentd) (instead of Logstash) with ELK
                 *   some comparison links: [by logz.io](https://logz.io/blog/fluentd-logstash/), [by openlogic.com](https://www.openlogic.com/blog/fluentd-vs-logstash)
     *   notes:
-        *   logs are pushed to a high-availability queuing service (to Fluentd and Logstash, via a high-availability queue)
-        *   logs are parsed, tokenized, indexed and stored in Elasticsearch
+        *   logs are pushed to a high-availability queuing service
+        *   log processor (Fluentd or Logstash) pops, parses, tokenizes, indexes and stores in a search engine (e.g. Elasticsearch)
         *   alerts may be triggered on specific phrases (e.g. `CONSENSUS FAILURE` or `Disk Full`)
         *   debugging facilities
 *   **TODO**
     *   explore and prepare a map: `phrase-event`
     *   list of events for alerts
     *   list of events for debugging
+    *   work on tools options
 
 ### 5. Stability and performance
 
