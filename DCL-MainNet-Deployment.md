@@ -25,7 +25,7 @@ All options assume that the validator node is not public and accepts incoming co
 ### Recommended Options for DCL 1.0
 
 Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, with Sentry, private keys and secrets at the Validator machine).
-![DCL Deployment](https://user-images.githubusercontent.com/21102430/153131583-b7fb7b4d-35f0-41b2-a12d-9bd93470fe2f.png)
+![DCL Deployment](https://github.com/zigbee-alliance/distributed-compliance-ledger/blob/master/docs/deployment-detailed.png)
 
 **Why use Sentries:**
 
