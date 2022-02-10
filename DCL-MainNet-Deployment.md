@@ -218,11 +218,51 @@ https://kb.certus.one/peers.html#private-nodes
   * Note. there is no way to config CLI to work with self-signed certificate (e.g. for testing purposes)
 * TLS is not supported by gRPC/REST endpoints (see [details](https://github.com/zigbee-alliance/distributed-compliance-ledger/issues/100#issuecomment-1029856540))
 
-Thus, we don't have full TLS support and need a HTTPS-HTTP proxy here.
+Thus, we don't have full TLS support and need here a proxy with [SSL termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
 Options:
 
 * Option 1:
-  *  reverse proxy (e.g. nginx) in-front of the DCL edge node (either sentry/observer or validator)
+  * reverse proxy on each DCL edge node (e.g. [nginx](https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/))
+  * pros:
+    * most secure: proxy communicates with a node directly (localhost), unencrypted traffic between proxy and the backend is not visible
+  * cons:
+    * more securing efforts: more secrets to manage on each machine
+    * additional configuration routine (proxy installation and configuration)
+    * additional point of failure, node would become unresponsive even if validator process is healthy
+* Option 2:
+  * dedicated node with a reverse proxy
+  * pros:
+    * no noticeable ones
+  * cons:
+    * the same as for Option 1
+    * plus proxy - DCL node unencrypted connection requires additional securing efforts
+      * but likely not so much in cloud VPC environment
+* Option 3:
+  * cloud resource (either load balancer or a reverse proxy)
+  * pros:
+    * certificate management is easy and secure (e.g. [AWS ACM](https://aws.amazon.com/certificate-manager/))
+    * quite straightforward configuration in one place
+      * no need to add certificate on each server
+      * no need to install and configure proxy server on each node as well
+    * unencrypted communication with DCL node might be considered as secure enough (as cloud provider declares)
+  * cons:
+    * additional cost (**TODO** more details, likely not so much)
+  * sub-options:
+    * AWS: [docs](https://aws.amazon.com/blogs/architecture/serving-content-using-fully-managed-reverse-proxy-architecture/)
+       *   A **[reverse proxy](https://www.nginx.com/resources/glossary/reverse-proxy-server)** accepts a request from a client, forwards it to a server that can fulfill it, and returns the server’s response to the client. It can:
+            * **Increased security**: malicious clients cannot access backend directly to exploit any vulnerabilities
+            * **Increased scalability and flexibility**: you are free to change the configuration of your backend infrastructure
+            * **[web acceleration](https://www.nginx.com/solutions/web-mobile-acceleration/)** – reducing the time to return the response
+                * **Compressing server responses** before returning them to the client (reduces bandwidth)
+                * **[SSL termination/SSL offloading](https://en.wikipedia.org/wiki/TLS_termination_proxy)**: decrypting incoming requests and encrypting server responses to free up resources on backend (e.g. in [nginx](https://www.nginx.com/resources/admin-guide/nginx-ssl-termination/))
+                * **[Caching](https://www.nginx.com/products/content-caching-nginx-plus/)** – cache on proxy decreases response time to the client and reduces the load on the backend
+        *   A **[load balancer](https://www.nginx.com/resources/glossary/load-balancing)** distributes incoming client requests among a group of servers, in each case returning the response from the selected server to the appropriate client. In can:
+            * **distribute the workload** in a way that makes the best use of each server’s capacity
+            * **prevents overload** on any server
+            * (as result) **provide the fastest possible response** to the client
+            * enhance the user experience by** reducing the number of error responses** the client sees
+            * provides  **[session persistence](https://www.nginx.com/resources/glossary/session-persistence)**: sending all requests from a particular client to the same server
+      * (additionally) [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) it only supports static targets (fixed IP address), no dynamic targets (domain name) but it might be ok for our case
 
 
 ### 4. Health and monitoring
