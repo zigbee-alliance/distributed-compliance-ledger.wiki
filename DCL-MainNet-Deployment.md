@@ -224,7 +224,7 @@ Options:
 * Option 1:
   * reverse proxy on each DCL edge node (e.g. [nginx](https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/))
   * pros:
-    * most secure: proxy communicates with a node directly (localhost), unencrypted traffic between proxy and the backend is not visible
+    * most secure: proxy communicates with a node process directly (localhost), unencrypted traffic between proxy and the backend is not visible
   * cons:
     * more securing efforts: more secrets to manage on each machine
     * additional configuration routine (proxy installation and configuration)
@@ -238,32 +238,30 @@ Options:
     * plus proxy - DCL node unencrypted connection requires additional securing efforts
       * but likely not so much in cloud VPC environment
 * Option 3:
-  * cloud resource (either load balancer or a reverse proxy)
+  * cloud resource (cloud provides few options to implement a reverse proxy pattern)
   * pros:
     * certificate management is easy and secure (e.g. [AWS ACM](https://aws.amazon.com/certificate-manager/))
     * quite straightforward configuration in one place
       * no need to add certificate on each server
       * no need to install and configure proxy server on each node as well
     * unencrypted communication with DCL node might be considered as secure enough (as cloud provider declares)
+    * cloud resources can be made highly available so no additional point of failure is introduced
   * cons:
     * additional cost (**TODO** more details, likely not so much)
   * sub-options:
-    * AWS: [docs](https://aws.amazon.com/blogs/architecture/serving-content-using-fully-managed-reverse-proxy-architecture/)
-       *   A **[reverse proxy](https://www.nginx.com/resources/glossary/reverse-proxy-server)** accepts a request from a client, forwards it to a server that can fulfill it, and returns the server’s response to the client. It can:
-            * **Increased security**: malicious clients cannot access backend directly to exploit any vulnerabilities
-            * **Increased scalability and flexibility**: you are free to change the configuration of your backend infrastructure
-            * **[web acceleration](https://www.nginx.com/solutions/web-mobile-acceleration/)** – reducing the time to return the response
-                * **Compressing server responses** before returning them to the client (reduces bandwidth)
-                * **[SSL termination/SSL offloading](https://en.wikipedia.org/wiki/TLS_termination_proxy)**: decrypting incoming requests and encrypting server responses to free up resources on backend (e.g. in [nginx](https://www.nginx.com/resources/admin-guide/nginx-ssl-termination/))
-                * **[Caching](https://www.nginx.com/products/content-caching-nginx-plus/)** – cache on proxy decreases response time to the client and reduces the load on the backend
-        *   A **[load balancer](https://www.nginx.com/resources/glossary/load-balancing)** distributes incoming client requests among a group of servers, in each case returning the response from the selected server to the appropriate client. In can:
-            * **distribute the workload** in a way that makes the best use of each server’s capacity
-            * **prevents overload** on any server
-            * (as result) **provide the fastest possible response** to the client
-            * enhance the user experience by** reducing the number of error responses** the client sees
-            * provides  **[session persistence](https://www.nginx.com/resources/glossary/session-persistence)**: sending all requests from a particular client to the same server
-      * (additionally) [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) it only supports static targets (fixed IP address), no dynamic targets (domain name) but it might be ok for our case
-
+    *  AWS: [docs](https://aws.amazon.com/blogs/architecture/serving-content-using-fully-managed-reverse-proxy-architecture/)
+        * The [AWS Amplify Console](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) offers a [rewrites and redirects](https://docs.aws.amazon.com/amplify/latest/userguide/redirects.html) feature:
+            *  the simplest to setup and manage
+            * but with higher volumes of outgoing traffic this can get expensive
+        * [Amazon API Gateway](https://aws.amazon.com/api-gateway/) ’s [REST API type](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-rest-api.html) allows users to setup [HTTP proxy integrations](https://docs.aws.amazon.com/apigateway/latest/developerguide/setup-http-integrations.html)
+            * higher customization degree (comparing to Amplify Console)
+            * pricing is based on the number of API calls as well as any external data transfers. External data transfers are charged at the EC2 data transfer rate
+        * [Amazon CloudFront](https://aws.amazon.com/cloudfront/)  is able to route incoming requests by configuring its [cache behavior](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CacheBehavior.html) rules
+            * integration with [AWS Lambda@Edge](https://aws.amazon.com/lambda/edge/) functions helps to make it highly customizable
+            * offers most control over caching behavior and customization
+            * Amazon CloudFront is charged by request and by Lambda@Edge invocation. The data traffic out is charged with the CloudFront regional data transfer out pricing
+        * (additionally) [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/)
+            * it only supports static targets (fixed IP address), no dynamic targets (domain name) but it might be ok for our case
 
 ### 4. Health and monitoring
 
