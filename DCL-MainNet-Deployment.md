@@ -222,11 +222,11 @@ Options:
 * Option 1:
   * **reverse proxy on each edge DCL node** (e.g. [nginx](https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/))
   * pros:
-    * most secure: proxy communicates with a node process directly (localhost), unencrypted traffic between proxy and the backend is not visible
+    * most secure: proxy communicates with the node process directly (localhost), unencrypted traffic between proxy and the backend is not visible
   * cons:
     * more securing efforts: more secrets to manage on each machine
     * additional configuration routine (proxy installation and configuration)
-    * additional point of failure, node would become unresponsive even if validator process is healthy
+    * additional point of failure, node would become unresponsive even if the validator process is healthy
 * Option 2:
   * **dedicated node with a reverse proxy** for each edge DCL node
   * pros:
@@ -236,13 +236,13 @@ Options:
     * plus proxy - DCL node unencrypted connection requires additional securing efforts
       * but likely not so much in cloud VPC environment
 * Option 3:
-  * **cloud resource**: cloud provides few options to implement a reverse proxy pattern
+  * **cloud resource**: cloud providers usually provide few options to implement a reverse proxy pattern
   * pros:
     * certificate management is easy and secure (e.g. [AWS ACM](https://aws.amazon.com/certificate-manager/))
     * quite straightforward configuration in one place
-      * no need to add certificate on each server
+      * no need to add a certificate on each server
       * no need to install and configure proxy server on each node as well
-    * unencrypted communication with DCL node might be considered as secure enough (as cloud provider declares)
+    * unencrypted communication with DCL node might be considered as secure enough (as a cloud provider declares)
     * cloud resources can be made highly available so no additional point of failure is introduced
   * cons:
     * additional cost (**TODO** real numbers)
