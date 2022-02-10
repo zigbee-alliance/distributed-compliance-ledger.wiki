@@ -51,7 +51,7 @@ Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, wit
 https://kb.certus.one/peers.html#private-nodes
 
 
-* Option 1: no IPSec/VPN, just whitelist/blacklist via firewall rules
+* Option 1: **no IPSec/VPN, just whitelist/blacklist via firewall rules**
   * pros:
     * Seems enough and quite easy to do since
       * We can expect/assume that all IPs are static
@@ -61,7 +61,7 @@ https://kb.certus.one/peers.html#private-nodes
     * no additional resources (gateways)
   * cons:
     * there might be some concerns in Tendermint P2P auth encryption (one may don't trust Tendermint's implementation)
-* Option 2: IPSec site-to-site VPN (Cloud providers)
+* Option 2: **IPSec site-to-site VPN (Cloud providers)**
   * pros:
     * managed VPN gateway resources (highly available)
     * IPSec - old, trusted technology
@@ -78,7 +78,7 @@ https://kb.certus.one/peers.html#private-nodes
           * Site-to-Site VPN connection fee (per hour)
           * Data transfer fee (per Gb)
           * (optionally) accelerated connection and data transfer fees
-* Option 3: [WireGuard](https://www.wireguard.com/)
+* Option 3: **[WireGuard](https://www.wireguard.com/) P2P VPN**
   * pros:
     * Encryption
     * easy to [install](https://www.wireguard.com/install/) (part of Linux, FreeBSD, Android kernels, Windows ...) and [configure](https://www.wireguard.com/quickstart/), in short:
@@ -104,17 +104,15 @@ https://kb.certus.one/peers.html#private-nodes
       * but [Linus Torvalds](https://lists.openwall.net/netdev/2018/08/02/124) accepted it (with a preference to OpenVPN and IPSec) and other known good developers work around the technology (e.g. [tailscale](https://github.com/orgs/tailscale/people) project)
     * known (self-realized) [trade-offs](https://www.wireguard.com/known-limitations/) (but likely no stoppers)
   * [comparison to IPSec and OpenVPN](https://www.ivpn.net/pptp-vs-ipsec-ikev2-vs-openvpn-vs-wireguard/)
-* Option 4: P2P VPN
+* Option 4: **[tinc](https://www.tinc-vpn.org/) P2P VPN**
   * Mentioned as an option in https://docs.tendermint.com/master/spec/p2p/node.html#validator-node for validators that trust each other (actually our DCL case)
   * pros:
     * May handle IP changes better (?)
     * no additional cost and resources
   * cons:
     * one more VPN protocol: had some vulnerabilities in the past, not often releases, likely no deep security audit in the past
-    * requires additional SW that we need to trust (e.g. [tinc](https://www.tinc-vpn.org/))
+    * requires additional SW that we need to trust
     * May be more tricky for configuration, especially in heterogeneous environment (different cloud providers etc.)
-    * Additional layer of encryption can be beneficial if there are concerns in Tendermint P2P auth encryption
-
 
 
 ### Options for Nodes Discovery
@@ -218,11 +216,11 @@ https://kb.certus.one/peers.html#private-nodes
   * Note. there is no way to config CLI to work with self-signed certificate (e.g. for testing purposes)
 * TLS is not supported by gRPC/REST endpoints (see [details](https://github.com/zigbee-alliance/distributed-compliance-ledger/issues/100#issuecomment-1029856540))
 
-Thus, we don't have full TLS support and need here a proxy with [SSL termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
+Thus, **DCL (CosmosSDK/Tendermint) node doesn't have full TLS support and we need here a reverse proxy** with [SSL termination](https://en.wikipedia.org/wiki/TLS_termination_proxy).
 Options:
 
 * Option 1:
-  * reverse proxy on each DCL edge node (e.g. [nginx](https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/))
+  * **reverse proxy on each edge DCL node** (e.g. [nginx](https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/))
   * pros:
     * most secure: proxy communicates with a node process directly (localhost), unencrypted traffic between proxy and the backend is not visible
   * cons:
@@ -230,7 +228,7 @@ Options:
     * additional configuration routine (proxy installation and configuration)
     * additional point of failure, node would become unresponsive even if validator process is healthy
 * Option 2:
-  * dedicated node with a reverse proxy
+  * **dedicated node with a reverse proxy** for each edge DCL node
   * pros:
     * no noticeable ones
   * cons:
@@ -238,7 +236,7 @@ Options:
     * plus proxy - DCL node unencrypted connection requires additional securing efforts
       * but likely not so much in cloud VPC environment
 * Option 3:
-  * cloud resource (cloud provides few options to implement a reverse proxy pattern)
+  * **cloud resource**: cloud provides few options to implement a reverse proxy pattern
   * pros:
     * certificate management is easy and secure (e.g. [AWS ACM](https://aws.amazon.com/certificate-manager/))
     * quite straightforward configuration in one place
@@ -272,13 +270,13 @@ Options:
 #### 4.1 Performance (metrics) monitoring
 
 *   what
-    *   server metrics:
+    *   **server metrics**:
         *   CPU usage
         *   memory usage
         *   disk utilization
         *   network performance
         *   IO performance
-    *   application metrics:
+    *   **application metrics**:
         *   metrics endpoints exposed by cosmos-sdk
             *   blocks:
                 *   good ones / missed / missed rate (%)
@@ -311,9 +309,9 @@ Options:
 #### 4.2 Logs monitoring
 
 *   what
-    *   application logs
-    *   system logs
-    *   authentication logs
+    *   **application logs**
+    *   **system logs**
+    *   **authentication logs**
 *   how:
     *   tools:
         *   Option 1:
