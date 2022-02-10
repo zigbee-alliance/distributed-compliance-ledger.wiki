@@ -212,6 +212,19 @@ https://kb.certus.one/peers.html#private-nodes
 * [MUST] Clients connect to trusted Observer nodes only. If there is no trusted Observer to connect to, clients should use Tendermint RPC queries and verify proofs via light client
      * There is support for Light Client Proxy Node, so that clients can run a Proxy node, send all RPC queries to that Proxy, and the Proxy will verify the proofs automatically.
 
+#### 3.1 TLS support
+
+* TLS 1.3 is supported by Tendermint RPC and CLI client (it uses the endpoint)
+  * Note. there is no way to config CLI to work with self-signed certificate (e.g. for testing purposes)
+* TLS is not supported by gRPC/REST endpoints (see [details](https://github.com/zigbee-alliance/distributed-compliance-ledger/issues/100#issuecomment-1029856540))
+
+Thus, we don't have full TLS support and need a HTTPS-HTTP proxy here.
+Options:
+
+* Option 1:
+  *  reverse proxy (e.g. nginx) in-front of the DCL edge node (either sentry/observer or validator)
+
+
 ### 4. Health and monitoring
 
 * [SHOULD] Monitor performance: prometheus
