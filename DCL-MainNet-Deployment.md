@@ -50,6 +50,9 @@ Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, wit
 
 https://kb.certus.one/peers.html#private-nodes
 
+**Note1:**  Option 1 (firewall) is expected to be applied in some way in any case as part of DDoS mitigation strategy.
+So, the main benefit of the P2P VPN is an additional level of encryption (in addition to Tendermint P2P auth encryption). 
+**Note2:** Although some unification is desired, every pair of nodes (peers) may independently decide how they create a trusted link: if this is a wireguard, site-to-sire vpn, or just firewall whitelisting (no additional encryption).
 
 * Option 1: **no VPN, just whitelist/blacklist via firewall rules**
   * pros:
