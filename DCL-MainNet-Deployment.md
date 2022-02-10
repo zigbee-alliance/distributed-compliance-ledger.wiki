@@ -51,7 +51,7 @@ Option 2 (Physical machine, HSM, with Sentries) or Option 1B (Cloud, no HSM, wit
 https://kb.certus.one/peers.html#private-nodes
 
 
-* Option 1: **no IPSec/VPN, just whitelist/blacklist via firewall rules**
+* Option 1: **no VPN, just whitelist/blacklist via firewall rules**
   * pros:
     * Seems enough and quite easy to do since
       * We can expect/assume that all IPs are static
