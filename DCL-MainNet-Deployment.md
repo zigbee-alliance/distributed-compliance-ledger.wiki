@@ -247,7 +247,7 @@ Options:
     * unencrypted communication with DCL node might be considered as secure enough (as cloud provider declares)
     * cloud resources can be made highly available so no additional point of failure is introduced
   * cons:
-    * additional cost (**TODO** more details, likely not so much)
+    * additional cost (**TODO** real numbers)
   * sub-options:
     *  AWS: [docs](https://aws.amazon.com/blogs/architecture/serving-content-using-fully-managed-reverse-proxy-architecture/)
         * The [AWS Amplify Console](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) offers a [rewrites and redirects](https://docs.aws.amazon.com/amplify/latest/userguide/redirects.html) feature:
