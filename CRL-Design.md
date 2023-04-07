@@ -1,4 +1,4 @@
-# Revocation of PAI By Proof of Key Possession Design
+# Revocation of PAI By Proof of Key Possession Design (WIP)
 
 ### User story
 Member who can prove ownership of PAA private key can submit a transaction to publish the location of the CRL distribution point for that PAA. This information can be updated by the member using the same proof.
