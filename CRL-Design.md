@@ -10,7 +10,7 @@ ___
 - `PUBLISH_CRL`: publish the location of the CRL distribution point
 
 ### Process (WIP)
-> ![image](https://user-images.githubusercontent.com/125482303/230633884-9fafe1ec-d694-4158-a785-6979d014bbe6.png)
+> ![image](https://user-images.githubusercontent.com/125482303/230634233-5dff4e1a-bc83-43bc-9d57-1468fdff03f6.png)
 
 Diagram source code:
 ```puml
@@ -33,7 +33,7 @@ U -> U: sign the nonce with private key
 U -> D: PUBLISH_CRL (includes signature)
 D <-> C: verify signature using public key and nonce
 D -> C: remove the used nonce
-D -> L: REVOCE_X509_CERT
+D -> L: REVOKE_X509_CERT
 L -> L: the certificate and all child certificates are revoked
 L -> D: OK
 D -> U: OK
