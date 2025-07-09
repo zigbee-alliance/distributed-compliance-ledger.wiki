@@ -1,8 +1,12 @@
+
+***
 # 📋 DCL Modules – Test Design
 
 This document provides a high-level overview of the test design strategies applied to each core module of the **Distributed Compliance Ledger (DCL)**.
 
 It focuses on verifying command behavior (CLI and REST), positive and negative parameter handling, role-based access control, and data consistency across the system after interactions.
+
+The full Test Design with all use cases is placed in [CSA-DCL-Queries-General.xlsx](https://github.com/user-attachments/files/21148018/CSA-DCL-Queries-General.xlsx)
 
 ---
 
@@ -57,4 +61,6 @@ This test design serves as a foundation for:
 
 ---
 
-For detailed per-command cases, see each module’s test design section.
+For detailed per-command cases, see each module’s test design [CSA-DCL-Queries-General.xlsx](https://github.com/user-attachments/files/21148018/CSA-DCL-Queries-General.xlsx).
+
+***
