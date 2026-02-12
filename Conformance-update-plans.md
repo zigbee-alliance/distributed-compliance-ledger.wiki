@@ -19,7 +19,7 @@
    * ComplianceInfo - contains more fields which are not described in CHIP spec
    * DeviceSoftwareCompliance - contains list of ComplianceInfo
 
-## Updates to CHIP spec
+## Updates to Matter DCL spec
 1. Vendor, DeviceModel, DeviceSoftwareVersionModel and DeviceSoftwareCompliance Schemas
    * Add the missed Creator/Owner field to mention who registers the schema record
    * The field uniquely identifies the DCL key(address) that was used to register the associated record(VendorInfo, Model etc) in DCL
