@@ -1,4 +1,4 @@
-# Plan to improve conformance of the DCL with the CHIP spec.
+# Plan to improve conformance of the DCL with the Matter spec.
 
 ## DCL updates
 
